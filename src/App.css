@@ -1,0 +1,224 @@
+/* ===== RESET & BASE STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ===== CONTAINER & LAYOUT ===== */
+.container {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  padding: 30px;
+  width: 100%;
+  max-width: 500px;
+  min-height: 400px;
+}
+
+/* ===== TYPOGRAPHY ===== */
+.todoheading {
+  text-align: center;
+  color: #333;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== INPUT & BUTTON STYLES ===== */
+.inputbtn {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.todoinput {
+  flex: 1;
+  padding: 15px 20px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 16px;
+  color: black;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+  min-width: 0;
+}
+
+.todoinput:focus {
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  transform: translateY(-2px);
+}
+
+.todoinput::placeholder {
+  color: #999;
+}
+
+.addbtn {
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.addbtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.addbtn:active {
+  transform: translateY(0);
+}
+
+/* ===== TODO LIST STYLES ===== */
+.listBox {
+  list-style: none;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.listBox::-webkit-scrollbar {
+  width: 6px;
+}
+
+.listBox::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.listBox::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 3px;
+}
+
+.listBox::-webkit-scrollbar-thumb:hover {
+  background: #5a67d8;
+}
+
+.listItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+  border-left: 4px solid #667eea;
+  min-width: 0;
+}
+
+.listItem:hover {
+  background: #e9ecef;
+  transform: translateX(5px);
+}
+.listItem span {
+  font-size: 16px;
+  color: #333;
+  font-weight: 500;
+  flex: 1;
+  margin-right: 15px;
+  word-break: break-word; /* Break long words */
+  overflow-wrap: break-word; /* Modern alternative */
+  white-space: normal; /* Allow wrapping */
+  overflow: visible; /* Show all content */
+}
+
+.listItem button {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.listItem button:hover {
+  background: #c82333;
+  transform: scale(1.05);
+}
+
+.listItem button:active {
+  transform: scale(0.95);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.listItem {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 600px) {
+  .container {
+    padding: 20px;
+    margin: 10px;
+  }
+  
+  .todoheading {
+    font-size: 2rem;
+  }
+  
+  .inputbtn {
+    flex-direction: column;
+  }
+  
+  .addbtn {
+    width: 100%;
+  }
+  
+  .listItem {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    align-items: stretch;
+  }
+  
+  .listItem span {
+    margin-right: 0;
+    margin-bottom: 10px;
+    text-align: center;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
